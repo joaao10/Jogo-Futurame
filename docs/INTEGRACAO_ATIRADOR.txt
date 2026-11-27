@@ -1,0 +1,12 @@
+INTEGRACAO DO ROBO ATIRADOR
+
+Foram adicionados os sprites em assets/inimigos/atirador/.
+O jogo (futurame/sprites.py) já procura automaticamente os arquivos andando_*, atirando_* e morrendo_* nessa pasta.
+Por isso, não foi necessário alterar a lógica do jogo.
+
+Animações incluídas:
+- andando: 6 quadros
+- atirando: 3 quadros (mira, disparo e recuo)
+- morrendo: 6 quadros
+
+Todos os quadros são PNG RGBA de 160x200 pixels.

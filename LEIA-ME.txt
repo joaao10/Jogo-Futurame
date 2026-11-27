@@ -1,0 +1,139 @@
+FUTURAME - jogo 2D em Python + Pygame
+=====================================
+
+COMO RODAR
+1. Extraia todo o ZIP para uma pasta (mantenha as subpastas como estão).
+2. Instale o pygame se necessário:   pip install -r requirements.txt
+3. Execute, dentro da pasta:         python main.py
+   Dica: F11 liga a tela cheia. Em 1920x1080 o pixel art fica mais nítido e leve.
+
+TESTES
+   python -m unittest discover -s tests
+   test_plataformas.py: física, plataformas e a descida com S.
+   test_jogo.py: abre o jogo sem janela e percorre menu, opções, créditos,
+   pausa, fases 1 e 2, COLOSSO até a vitória e game over. Não altera dados/.
+
+CONTROLES
+  A/D ou setas ............ andar
+  W ou seta p/ cima ....... pular (solte cedo para pular mais baixo)
+  Ctrl .................... agachar
+  S ....................... descer da plataforma (aperte em cima dela)
+  Mouse ................... mirar
+  Botão esquerdo / Espaço . atirar (segure)
+  R ....................... recarregar
+  Shift ou K .............. dash (fica invencível por um instante)
+  Q ou botão direito ...... tiro especial (quando a barra amarela enche)
+  E ....................... SOBRECARGA: 4,5 s de tiro rápido, munição infinita
+                            e escudo que bloqueia 1 golpe (recarrega em 18 s)
+  ESC ..................... pausa / voltar à tela anterior nos menus
+  F11 ..................... tela cheia  |  M: som liga/desliga
+
+MENU PRINCIPAL
+  O jogo abre direto no menu, com a arte original (assets/menu/menu_design.png).
+  Mouse: passe por cima para selecionar, clique para confirmar (soltar o
+  clique fora do botão cancela). Teclado: setas ou W/S navegam, ENTER ou
+  ESPAÇO confirmam, ← → ajustam valores, ESC volta.
+  JOGAR ............ começa a Fase 1. Se houver progresso salvo, pergunta
+                     CONTINUAR (fase salva) ou NOVO JOGO.
+  CONFIGURAÇÕES .... volume geral, música, efeitos e tremor de tela (tela
+                     cheia: F11). Fica salvo em dados/config.json.
+  CRÉDITOS ......... edite a lista CREDITOS_EQUIPE em futurame/interface/menu.py
+                     (vale para a tela CRÉDITOS e para o final do jogo).
+  SAIR ............. fecha o jogo.
+  PAUSA (ESC no jogo): continuar, configurações, menu principal, sair do
+  jogo. O jogo também pausa sozinho se a janela perder o foco.
+  PROGRESSO: salvo automaticamente em dados/save.json ao começar as fases 2 e 3;
+  CONTINUAR recomeça essa fase com a vida cheia (igual ao "tentar de novo"
+  do game over). Vencer o jogo ou escolher NOVO JOGO apaga o save.
+
+ESTRUTURA DO JOGO
+  Fase 1: horda de robôs comuns.
+  Fase 2: comuns + divisores (viram 2 minis) + atiradores.
+  Fase 3: chefe final COLOSSO (alarme, entrada, rajada de canhão, salto com
+          ondas de choque, chuva de bombas; fúria com metade da vida;
+          sequência de derrota, vitória e créditos).
+  Ao passar de fase o jogador recupera 1 coração. No game over dá para
+  tentar de novo a mesma fase (ENTER).
+
+PASTAS
+  main.py ..................... só inicia o jogo
+  futurame/ ................... código do jogo:
+    jogo.py ................... laço principal: estados, fases, câmera, combate
+    desenho.py ................ parte visual do Jogo: vídeo, cenário, mundo, HUD, telas
+    config.py ................. constantes: tamanhos, balanceamento, cores, textos
+    fases.py .................. dados das fases (hordas, mundo, fogos) e plataformas
+    fisica.py ................. Corpo: gravidade e colisão com plataformas
+    jogador.py ................ protagonista: movimento, mira, tiro, dash, sobrecarga
+    inimigos.py ............... robôs: comum, divisor, mini e atirador
+    chefe.py .................. chefe COLOSSO
+    combate.py ................ projéteis
+    particulas.py ............. faíscas, poeira, fumaça, explosões
+    sprites.py ................ carregamento e preparo dos sprites dos inimigos
+    graficos.py ............... gráficos gerados por código (coração, brilho, plataforma)
+    audio.py .................. efeitos e músicas
+    relogio.py ................ relógio da partida (animações e pausa)
+    caminhos.py ............... TODOS os caminhos de pastas e arquivos
+    interface/ ................ menu principal, configurações, créditos e pausa
+                                (menu.py), animações do menu (menu_animado.py),
+                                fonte pixel (fonte_pixel.py) e desenho de
+                                interface em grade de pixels (ui_pixel.py)
+  tests/ ...................... testes automatizados
+  requirements.txt ............ dependências (pip install -r requirements.txt)
+  dados/ ...................... config.json (configurações), save.json (progresso,
+                                criado pelo jogo) e pontos_arma.json (onde a mão
+                                segura a arma em cada quadro)
+  docs/ ....................... ESPECIFICACAO_SPRITES.txt (como entregar designs novos),
+                                RELATORIO_REVISAO.md (revisão das animações e do jogo),
+                                RELATORIO_REFATORACAO.md (reorganização do código)
+  assets/ ..................... toda a arte e o som:
+    cenarios/ ................. fundo.png (fases 1 e 2) e cenario_cidade.png (chefe)
+    jogador/ .................. spritesheet_*.png do protagonista (sem a arma)
+      originais/ .............. spritesheets originais do protagonista (com arma)
+    inimigos/ ................. robo_comum_limpo/, atirador/, divisor/, mini/, chefe/
+                                (quadros já NORMALIZADOS: mesma escala, tronco
+                                centralizado, pés na última linha) e sentinela_negro/
+                                (visual reserva do chefe, só se faltar chefe/)
+    projeteis/ ................ normal/ (tiro do jogador) e especial/
+    efeitos/ .................. chama_* (focos de incêndio); brasas_* e fumaca_* ainda não usados
+    menu/ ..................... arte do menu: menu_design.png é o design original;
+                                os outros PNGs são camadas geradas a partir dele
+    sons/ ..................... efeitos (.wav, 44,1 kHz) e músicas (.ogg)
+  ferramentas/ ................ gerar_sons.py (numpy, scipy; ffmpeg para .ogg),
+                                normalizar_sprites.py (a partir de _originais/inimigos/),
+                                gerar_menu.py (numpy, scipy, pillow). Só são
+                                necessárias ao trocar sons, sprites ou arte do menu.
+  _nao_usados/ ................ material que o código não carrega (fontes das
+                                animações de cidade e o pacote original do robô comum)
+  _originais/ ................. backup de sprites e sons antes da revisão e o
+                                gerador de sons antigo. Nada aqui é carregado pelo jogo.
+
+BALANCEAMENTO E PERSONALIZAÇÃO
+  futurame/config.py:
+    TITULO_JOGO, NOMES_FASES, CHEFE_NOME ... textos
+    VIDA_JOGADOR, CD_TIRO_FRAMES ........... vida e cadência de tiro do protagonista
+    CHEFE_* ................................ vida, velocidade e aviso de cada ataque
+    SOBRECARGA_* ........................... duração, recarga e cadência da habilidade
+    UI_* ................................... paleta da interface
+  futurame/fases.py:
+    ROBOS_FASE ............ velocidade, vida e "bote" dos robôs de cada fase
+    SPAWN / FILAS ......... quantos robôs aparecem e de quanto em quanto tempo
+    FOGOS / ESCALAS_FOGO .. posição e tamanho dos focos de incêndio
+  futurame/interface/menu.py: CREDITOS_EQUIPE (tela de créditos e final do jogo)
+
+SOM
+- Tecla M liga/desliga todo o som. Sem saída de áudio o jogo roda sem som.
+- Gerar só alguns sons:  python ferramentas/gerar_sons.py tiro explosao chefe_rugido
+- Gerar tudo de novo:    python ferramentas/gerar_sons.py
+- O volume de cada efeito fica na tabela VOLUMES do gerar_sons.py.
+- Os sons da versão anterior estão em _originais/sons/.
+
+SPRITES DOS INIMIGOS
+- Ao trocar ou acrescentar quadros, coloque-os em _originais/inimigos/<tipo>/
+  e rode  python ferramentas/normalizar_sprites.py
+  (detalhes em docs/ESPECIFICACAO_SPRITES.txt).
+
+FONTE E MENU ANIMADO
+- Fonte pixel própria em todo o jogo (futurame/interface/fonte_pixel.py). Para
+  mudar o desenho de uma letra, edite a grade dela no dicionário G do arquivo.
+- As posições dos fogos, da fumaça, da estrela e do sol do menu ficam em
+  assets/menu/layout.json (gerado por ferramentas/gerar_menu.py).

@@ -1,0 +1,6 @@
+# Para JOGAR basta o pygame (2.1 ou mais novo; pygame-ce também funciona)
+pygame>=2.1
+
+# Só para as ferramentas (regerar sons, menu e sprites):
+#   pip install numpy scipy pillow
+# e, para as músicas em .ogg, o ffmpeg instalado no sistema.

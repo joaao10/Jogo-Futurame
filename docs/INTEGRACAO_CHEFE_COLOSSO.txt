@@ -1,0 +1,11 @@
+COLOSSO - CHEFE FINAL
+
+Sprites em assets/inimigos/chefe/:
+- parado_01..06.png: poses de espera
+- andando_01..06.png: caminhada
+- pulando_01..06.png: salto e aterrissagem
+- atacando_01..06.png: canhao e chuva de bombas
+- morrendo_01..06.png: derrota e explosao
+
+Os PNGs usam canal alfa e sao carregados automaticamente por futurame/sprites.py.
+O estado de preparo de salto agora tambem usa a animacao de ataque/preparacao.

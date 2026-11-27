@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+dados/save.json
+dados/*.tmp
+.vscode/

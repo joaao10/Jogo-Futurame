@@ -1,0 +1,11 @@
+SPRITES DO ROBÔ DIVISOR — VERSÃO ROBUSTA
+
+Substituídos os PNGs nas pastas assets/inimigos/divisor/ e assets/inimigos/mini/.
+Todos os arquivos são PNG RGBA 160x200, com fundo transparente e pés alinhados.
+
+Divisor: parado (5), andando (5), socando (5), pulando (4), dano (4), morrendo/dividindo (6).
+Mini: andando (6), pulando (4), morrendo (6).
+
+Nota: os quadros foram extraídos de uma prancha conceitual gerada por IA e
+recortados automaticamente; recomenda-se conferir visualmente no Pygame e
+ajustar os tempos de animação conforme o ritmo do jogo.

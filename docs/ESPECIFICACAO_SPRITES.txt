@@ -1,0 +1,106 @@
+ESPECIFICAÇÃO DOS SPRITES NOVOS (chefe e robôs divisor, mini e atirador)
+=========================================================================
+
+O jogo já está pronto para receber os designs novos: é só colocar os PNGs na
+pasta certa. Não precisa mexer no código. Enquanto uma pasta não existir, o jogo
+usa o visual provisório (veja o final deste arquivo).
+
+REGRAS QUE VALEM PARA TODOS
+- PNG com fundo TRANSPARENTE.
+- Um arquivo por quadro, numerado: andando_01.png, andando_02.png, ...
+  (pode ser também uma pasta só com os quadros; o jogo ordena pelo nome).
+- Todos os quadros de um personagem com o MESMO tamanho de tela (ex.: 160x200)
+  e o personagem na MESMA escala em todos eles.
+- Personagem centralizado na horizontal e com os PÉS NA ÚLTIMA LINHA da imagem.
+- Personagem olhando para a DIREITA (o jogo espelha sozinho).
+- Estilo: pixel art, contorno escuro, mesma iluminação dos robôs que já existem
+  (luz vindo de cima/esquerda). Paleta de referência do robô comum:
+  lilás/cinza-azulado com olhos vermelhos. Pode usar outra cor principal por tipo.
+- Tamanho final na tela é ajustado pelo jogo (a altura do corpo é igualada à
+  hitbox). O tamanho do arquivo só define a qualidade; 160x200 por quadro é ótimo.
+
+---------------------------------------------------------------------------
+1) CHEFE  ->  pasta  assets/inimigos/chefe/
+---------------------------------------------------------------------------
+Identidade: o maior e mais ameaçador robô do jogo. Na tela ele fica com cerca
+de 2,5x a altura do robô comum. Sugestão de quadro: 256x256 (ou 240x300).
+
+  Animação     Quadros   Obrigatória?  Quando aparece
+  andando      4 a 6     SIM           andando em direção ao jogador
+  parado       2 a 4     recomendada   rugido de entrada, fúria, pausas
+  atacando     3 a 4     recomendada   carregando o canhão e disparando
+                                       (o ÚLTIMO quadro = momento do tiro)
+  pulando      4         opcional      0 = impulso, 1 = subindo,
+                                       2 = ápice, 3 = caindo
+  morrendo     6 a 10    recomendada   sequência de derrota (dura ~3,3 s,
+                                       os quadros são espalhados nesse tempo)
+
+Os tiros saem de um ponto a ~27% da altura, do lado para onde ele olha
+(ombro/olho/canhão). Se o design tiver o canhão em outro lugar, me avise que eu
+ajusto o ponto (função Chefe.boca em futurame/chefe.py).
+
+---------------------------------------------------------------------------
+2) DIVISOR  ->  pasta  assets/inimigos/divisor/
+---------------------------------------------------------------------------
+Robô mais largo e pesado (tanque). Quando morre se divide em 2 MINIS, então o
+visual deve sugerir que ele é "feito" de duas partes (ex.: corpo com uma
+divisão no meio, duas cabeças, núcleo que se abre).
+  andando 6 quadros (obrigatória) · socando 4-5 · pulando 4 · morrendo 6-8
+
+---------------------------------------------------------------------------
+3) MINI  ->  pasta  assets/inimigos/mini/
+---------------------------------------------------------------------------
+Robozinho rápido e pequeno (metade do divisor). Combina com o divisor (mesmas
+cores/detalhes), porque nasce dele.
+  andando 4-6 quadros (obrigatória) · pulando 4 · morrendo 4-6
+
+---------------------------------------------------------------------------
+4) ATIRADOR  ->  pasta  assets/inimigos/atirador/
+---------------------------------------------------------------------------
+Robô de longa distância: precisa ter uma ARMA/CANHÃO bem visível no braço.
+Ele para, mira por meio segundo e atira.
+  andando 4-6 quadros (obrigatória)
+  atirando 3 quadros: 01 = mirando (segura essa pose durante o aviso),
+                      02 = disparo, 03 = recuo
+  morrendo 6-8
+
+---------------------------------------------------------------------------
+VISUAL PROVISÓRIO (até os PNGs chegarem)
+---------------------------------------------------------------------------
+- Chefe: Sentinela Negro (assets/inimigos/sentinela_negro/) ampliado.
+- Divisor, mini e atirador: robô comum com cor diferente (laranja, azul e
+  verde) e tamanhos diferentes.
+Para trocar: crie a pasta com os PNGs e rode o jogo de novo.
+
+---------------------------------------------------------------------------
+NORMALIZAÇÃO (versão 6)
+---------------------------------------------------------------------------
+Os quadros entregues vieram em escalas e posições diferentes entre si
+(ex.: atirando_02 ~21% menor; recortes do COLOSSO de 178 a 256 px de largura).
+O jogo agora usa os quadros NORMALIZADOS de assets/inimigos/<tipo>/.
+Para trocar ou acrescentar quadros:
+  1. coloque os PNGs novos em  _originais/inimigos/<tipo>/
+  2. rode  python ferramentas/normalizar_sprites.py
+O script iguala a escala, centraliza o tronco, põe os pés na última linha,
+remove fragmentos soltos e suaviza brilhos cortados na borda.
+
+---------------------------------------------------------------------------
+QUADROS QUE AINDA FALTAM (o jogo funciona sem eles; ver RELATORIO_REVISAO.md)
+---------------------------------------------------------------------------
+  divisor/socando_01..05  -> os atuais são cópias exatas de parado_01..05.
+                             Desenhar 4-5 quadros de soco/esmagada.
+                             (Hoje o divisor não usa animação de soco.)
+  mini/morrendo_01..06    -> os atuais são poses em pé. Desenhar 4-6 quadros
+                             de queda/desmonte. (Hoje o mini explode em
+                             partículas ao morrer.)
+  divisor/andando         -> só existem 2 poses diferentes (A, B). 4-6 poses
+                             deixariam a caminhada mais fluida.
+  mini/andando            -> idem (2 poses).
+  divisor/*, mini/*       -> recortes retos na lateral direita (braço/capacete
+                             fatiados na prancha original). O script adiciona
+                             contorno, mas o ideal é redesenhar sem o corte.
+Depois de colocar os quadros, apague a linha correspondente em
+ANIMS_INADEQUADAS (futurame/sprites.py) para o jogo voltar a usá-los.
+  robo_comum_limpo/pulando_04 -> topo do capacete cortado e partes transparentes.
+                             Fora da animação (QUADROS_DEFEITUOSOS em futurame/sprites.py);
+                             redesenhar e apagar a entrada para voltar a usar.

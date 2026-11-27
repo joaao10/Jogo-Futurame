@@ -1,0 +1,21 @@
+INTEGRACAO DO ROBO DIVISOR
+
+Foram adicionados os sprites em assets/inimigos/divisor/ e assets/inimigos/mini/.
+O jogo (futurame/jogo.py) ja possui a logica de fase 2 para dividir o divisor em dois minis quando
+a vida chega a zero; os novos arquivos substituem o visual provisório sem exigir
+alteracao na logica do jogo.
+
+Divisor:
+- andando: 6 quadros
+- socando: 5 quadros
+- pulando: 4 quadros
+- morrendo: 6 quadros
+
+Mini:
+- andando: 6 quadros
+- pulando: 4 quadros
+- morrendo: 6 quadros
+
+Todos os quadros sao PNG RGBA de 160x200 pixels, com fundo transparente.
+Os minis usam os mesmos desenhos-base do divisor; o jogo ja os desenha menores
+por causa da hitbox reduzida da classe Robo.
